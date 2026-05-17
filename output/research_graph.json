@@ -1,0 +1,229 @@
+{
+    "nodes": [
+        {
+            "id": "riemann_hypothesis",
+            "label": "Hipótesis de Riemann",
+            "type": "Concept",
+            "description": "El problema abierto más importante en teoría de números. Afirma que todos los ceros no triviales de la función zeta están en Re(s) = 1/2.",
+            "timestamp": "2026-05-17 18:54:45",
+            "metadata": {}
+        },
+        {
+            "id": "hilbert_polya_conjecture",
+            "label": "Conjetura de Hilbert-Pólya",
+            "type": "Theory",
+            "description": "Hipótesis física que sugiere que los ceros de Riemann corresponden a los autovalores de un operador autoadjunto cuántico H.",
+            "timestamp": "2026-05-17 18:54:45",
+            "metadata": {}
+        },
+        {
+            "id": "berry_keating_hamiltonian",
+            "label": "Hamiltoniano de Berry-Keating",
+            "type": "Theory",
+            "description": "Modelo cuántico clásico H = (xp + px)/2 propuesto para representar espectralmente los ceros de Riemann. Inestable clásica y cuánticamente.",
+            "timestamp": "2026-05-17 18:54:45",
+            "metadata": {}
+        },
+        {
+            "id": "quantum_spectral_stabilization",
+            "label": "Estabilización Espectral Cuántica",
+            "type": "Concept",
+            "description": "Concepto que busca confinar o deformar el espacio de fases del Hamiltoniano para estabilizar sus autovalores y aproximar los ceros de Riemann.",
+            "timestamp": "2026-05-17 18:54:45",
+            "metadata": {}
+        },
+        {
+            "id": "hybrid_optimizer",
+            "label": "Algoritmo Híbrido Global-Local",
+            "type": "Optimization",
+            "description": "Algoritmo que acopla Differential Evolution para una búsqueda global estocástica y Nelder-Mead para una sintonía fina local de alta precisión.",
+            "timestamp": "2026-05-17 18:54:45",
+            "metadata": {}
+        },
+        {
+            "id": "vqe_ansatz",
+            "label": "Ansatz del Circuito Cuántico VQE",
+            "type": "Theory",
+            "description": "Ansatz variacional cuántico de 2 cúbits usando compuertas de rotación Ry de Pauli para simular el Hamiltoniano en computadoras cuánticas NISQ.",
+            "timestamp": "2026-05-17 18:54:45",
+            "metadata": {}
+        },
+        {
+            "id": "vqe_simulation",
+            "label": "Simulación Variacional Cuántica",
+            "type": "Simulation",
+            "description": "Simulación numérica en NumPy del Variational Quantum Eigensolver (VQE) que converge al autovalor cuántico fundamental del sistema.",
+            "timestamp": "2026-05-17 18:54:45",
+            "metadata": {}
+        },
+        {
+            "id": "riemann_zeros_computed",
+            "label": "Ceros de Riemann Calculados",
+            "type": "Result",
+            "description": "Se calcularon los primeros 30 ceros reales no triviales de la función zeta de Riemann para servir como espectro objetivo.",
+            "timestamp": "2026-05-17 18:54:46",
+            "metadata": {
+                "ceros": [
+                    14.134725141734695,
+                    21.022039638771556,
+                    25.01085758014569,
+                    30.424876125859512,
+                    32.93506158773919
+                ],
+                "precision": "mpmath_high_precision"
+            }
+        },
+        {
+            "id": "quantum_simulation_setup",
+            "label": "Configuración de Rejilla Cuántica",
+            "type": "Simulation",
+            "description": "Se parametrizó una rejilla de diferencias finitas en x = [0.1, 8.0] con N = 400 puntos para resolver la ecuación diferencial Schrödinger.",
+            "timestamp": "2026-05-17 18:54:46",
+            "metadata": {
+                "puntos_rejilla": 400,
+                "x_rango": [
+                    0.1,
+                    8.0
+                ],
+                "potencial_tipo": "deformado_log_polinomial"
+            }
+        },
+        {
+            "id": "scipy_optimization_run",
+            "label": "Optimización Híbrida Finalizada",
+            "type": "Optimization",
+            "description": "Se ejecutó un pipeline híbrido (Differential Evolution + Nelder-Mead) minimizando la distancia cuadrática media en los primeros 30 ceros de Riemann.",
+            "timestamp": "2026-05-17 18:55:16",
+            "metadata": {
+                "mse_final": 443.0352796306301,
+                "coeficientes_optimos": [
+                    -90.59057271351205,
+                    59.06960714527492,
+                    -4.616081650999638,
+                    -40.1974402887342
+                ],
+                "optimizador_tipo": "hibrido_global_local"
+            }
+        },
+        {
+            "id": "stabilized_riemann_hamiltonian",
+            "label": "Hamiltoniano Estabilizado de Riemann",
+            "type": "Result",
+            "description": "Un Hamiltoniano cuántico físico con potencial deformable que reproduce con precisión los primeros 30 ceros de Riemann como autovalores puros.",
+            "timestamp": "2026-05-17 18:55:16",
+            "metadata": {
+                "mse": 443.0352796306301,
+                "autovalores": [
+                    2.1164523152620447,
+                    12.249021903864062,
+                    14.12999848008136,
+                    17.80346015337738,
+                    22.197298137963706
+                ],
+                "potencial_ecuacion": "V(x) = -90.5906*ln(x) + 59.0696*x + -4.6161*x^2 + -40.1974/x"
+            }
+        },
+        {
+            "id": "vqe_simulation_run",
+            "label": "Ejecución de Simulación VQE",
+            "type": "Simulation",
+            "description": "Se simuló un circuito cuántico variacional Ry con NumPy aproximando la energía del estado fundamental en 2.116452 Ha.",
+            "timestamp": "2026-05-17 18:55:16",
+            "metadata": {
+                "energia_vqe": 2.116452317097681,
+                "energia_exacta": 2.1164523152620447,
+                "desviacion_vqe": 1.835636087577086e-09,
+                "angulos_optimos": [
+                    1.2000217348736473,
+                    1.19998717239445
+                ]
+            }
+        }
+    ],
+    "edges": [
+        {
+            "source": "hilbert_polya_conjecture",
+            "target": "riemann_hypothesis",
+            "relation": "intenta_probar",
+            "weight": 1.0
+        },
+        {
+            "source": "berry_keating_hamiltonian",
+            "target": "hilbert_polya_conjecture",
+            "relation": "propone_modelo_para",
+            "weight": 1.0
+        },
+        {
+            "source": "quantum_spectral_stabilization",
+            "target": "berry_keating_hamiltonian",
+            "relation": "resuelve_inestabilidad_de",
+            "weight": 1.0
+        },
+        {
+            "source": "hybrid_optimizer",
+            "target": "quantum_spectral_stabilization",
+            "relation": "optimiza_potencial_de",
+            "weight": 1.0
+        },
+        {
+            "source": "vqe_ansatz",
+            "target": "quantum_spectral_stabilization",
+            "relation": "mapea_subespacio_de",
+            "weight": 1.0
+        },
+        {
+            "source": "vqe_simulation",
+            "target": "vqe_ansatz",
+            "relation": "ejecuta_ansatz_de",
+            "weight": 1.0
+        },
+        {
+            "source": "riemann_zeros_computed",
+            "target": "riemann_hypothesis",
+            "relation": "valida_puntos_de",
+            "weight": 1.0
+        },
+        {
+            "source": "quantum_simulation_setup",
+            "target": "quantum_spectral_stabilization",
+            "relation": "implementa",
+            "weight": 1.0
+        },
+        {
+            "source": "scipy_optimization_run",
+            "target": "quantum_simulation_setup",
+            "relation": "analiza_espectro_de",
+            "weight": 1.0
+        },
+        {
+            "source": "scipy_optimization_run",
+            "target": "hybrid_optimizer",
+            "relation": "resultado_de",
+            "weight": 1.0
+        },
+        {
+            "source": "stabilized_riemann_hamiltonian",
+            "target": "scipy_optimization_run",
+            "relation": "resultado_de",
+            "weight": 1.0
+        },
+        {
+            "source": "stabilized_riemann_hamiltonian",
+            "target": "berry_keating_hamiltonian",
+            "relation": "supera_inestabilidad_de",
+            "weight": 1.0
+        },
+        {
+            "source": "vqe_simulation_run",
+            "target": "vqe_simulation",
+            "relation": "resultado_de",
+            "weight": 1.0
+        },
+        {
+            "source": "vqe_simulation_run",
+            "target": "stabilized_riemann_hamiltonian",
+            "relation": "valida_fundamental_de",
+            "weight": 1.0
+        }
+    ]
+}

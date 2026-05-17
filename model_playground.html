@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARS - Quantum Riemann Playground</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #030712;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --neon-blue: #00f2fe;
+            --neon-purple: #9d4edd;
+            --neon-green: #390099;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --glow-color: rgba(0, 242, 254, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(15, 23, 42, 0.9) 0, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(99, 102, 241, 0.15) 0, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.9) 0, transparent 50%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 24px 40px;
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            background: rgba(3, 7, 18, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            background: linear-gradient(90deg, var(--neon-blue), #4facfe, var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .header-title p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 242, 254, 0.05);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        main {
+            flex: 1;
+            padding: 40px;
+            max-width: 1440px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 32px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            backdrop-filter: blur(16px);
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .control-panel h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 20px;
+            color: #ffffff;
+            border-left: 4px solid var(--neon-blue);
+            padding-left: 12px;
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .slider-box {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .slider-box:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(0, 242, 254, 0.2);
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .slider-label {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .slider-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            color: var(--neon-blue);
+        }
+
+        .slider-input {
+            width: 100%;
+            -webkit-appearance: none;
+            background: rgba(255,255,255,0.1);
+            height: 6px;
+            border-radius: 3px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .slider-input::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--neon-blue);
+            transition: all 0.2s;
+        }
+
+        .slider-input::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .btn-snap {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            color: #030712;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 242, 254, 0.3);
+        }
+
+        .btn-snap:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 242, 254, 0.5);
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .btn-snap:active {
+            transform: translateY(0);
+        }
+
+        .visualization-container {
+            display: grid;
+            grid-template-rows: 1fr 240px;
+            gap: 32px;
+        }
+
+        .viewport-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .viewport-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .viewport-header h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            color: #ffffff;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
+        }
+
+        .canvas-wrapper {
+            flex: 1;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+            min-height: 380px;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .data-panel-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        thead {
+            background: rgba(255,255,255,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        th {
+            padding: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--neon-blue);
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            color: #d1d5db;
+        }
+
+        tr:nth-child(even) td {
+            background: rgba(255,255,255,0.01);
+        }
+
+        .deviation-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 11px;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .dev-perfect {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .dev-warn {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .dev-bad {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            background: rgba(3, 7, 18, 0.5);
+            margin-top: 40px;
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: absolute;
+            background: rgba(3, 7, 18, 0.9);
+            border: 1px solid var(--neon-blue);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 50;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">
+            <h1>Riemann Quantum Control Playground</h1>
+            <p>Deformation Potential & Schrödinger Solver</p>
+        </div>
+        <div class="nav-links">
+            <a href="research_graph.html">Ver Grafo de Investigación</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="glass-card control-panel">
+            <h2>Panel de Potencial</h2>
+            <p style="font-size: 13px; color: var(--text-muted); line-height: 1.4;">
+                Modifica los coeficientes en tiempo real. La API resolverá instantáneamente el Hamiltoniano de diferencias finitas en diferencias finitas.
+            </p>
+            
+            <div class="slider-group">
+                <div class="slider-box">
+                    <div class="slider-header">
+                        <span class="slider-label">c0 (Logarítmico)</span>
+                        <span class="slider-value" id="val-c0">4.00</span>
+                    </div>
+                    <input type="range" class="slider-input" id="slide-c0" min="0" max="25" step="0.05" value="4.0">
+                </div>
+
+                <div class="slider-box">
+                    <div class="slider-header">
+                        <span class="slider-label">c1 (Lineal)</span>
+                        <span class="slider-value" id="val-c1">1.20</span>
+                    </div>
+                    <input type="range" class="slider-input" id="slide-c1" min="-5" max="15" step="0.05" value="1.2">
+                </div>
+
+                <div class="slider-box">
+                    <div class="slider-header">
+                        <span class="slider-label">c2 (Cuadrático)</span>
+                        <span class="slider-value" id="val-c2">0.05</span>
+                    </div>
+                    <input type="range" class="slider-input" id="slide-c2" min="-3" max="3" step="0.01" value="0.05">
+                </div>
+
+                <div class="slider-box">
+                    <div class="slider-header">
+                        <span class="slider-label">c3 (Inverso centrifugal)</span>
+                        <span class="slider-value" id="val-c3">0.80</span>
+                    </div>
+                    <input type="range" class="slider-input" id="slide-c3" min="0" max="8" step="0.05" value="0.8">
+                </div>
+            </div>
+
+            <button class="btn-snap" id="btn-snap">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+                Bloquear Coeficientes Riemann
+            </button>
+        </section>
+
+        <section class="visualization-container">
+            <div class="viewport-card">
+                <div class="viewport-header">
+                    <h3>Visualizador de Potencial y Funciones de Onda</h3>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--neon-blue);"></div>
+                            <span>Potencial V(x)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: var(--neon-purple);"></div>
+                            <span>Funciones de Onda (ψ₀, ψ₁)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="canvas-wrapper" id="canvas-wrapper">
+                    <svg id="plot-svg"></svg>
+                    <div class="tooltip" id="tooltip"></div>
+                </div>
+            </div>
+
+            <div class="data-panel-card">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px;">Comparativa del Espectro (Riemann vs Simulación)</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nivel (n)</th>
+                                <th>Cero Real Riemann (Exacto)</th>
+                                <th>Autovalor Cuántico (Simulado)</th>
+                                <th>Desviación Absoluta</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="spectrum-table-body">
+                            <!-- Inyectado dinámicamente -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        ARS Scientific Computing Laboratory © 2026 - Riemann Hypothesis Quantum Spectral Solver
+    </footer>
+
+    <script>
+        // Ceros de Riemann fijos de referencia
+        const riemannZeros = [
+            14.134725, 21.022040, 25.010858, 30.424876, 32.935062,
+            37.586178, 40.918719, 43.327073, 48.005151, 49.773832
+        ];
+
+        // Snaps óptimos calculados por el optimizador ARS
+        const optimalParams = {
+            c0: 13.302838,
+            c1: 6.502282,
+            c2: -1.262708,
+            c3: 0.016228
+        };
+
+        const sliders = {
+            c0: document.getElementById('slide-c0'),
+            c1: document.getElementById('slide-c1'),
+            c2: document.getElementById('slide-c2'),
+            c3: document.getElementById('slide-c3')
+        };
+
+        const valDisplays = {
+            c0: document.getElementById('val-c0'),
+            c1: document.getElementById('val-c1'),
+            c2: document.getElementById('val-c2'),
+            c3: document.getElementById('val-c3')
+        };
+
+        const btnSnap = document.getElementById('btn-snap');
+        const plotSvg = document.getElementById('plot-svg');
+        const tableBody = document.getElementById('spectrum-table-body');
+        const tooltip = document.getElementById('tooltip');
+
+        // Throttle para llamadas de API a 60fps máx
+        let apiThrottleTimeout = null;
+
+        function updateSliderValues() {
+            Object.keys(sliders).forEach(key => {
+                valDisplays[key].textContent = parseFloat(sliders[key].value).toFixed(2);
+            });
+        }
+
+        function triggerSolve() {
+            if (apiThrottleTimeout) return;
+            
+            apiThrottleTimeout = setTimeout(() => {
+                apiThrottleTimeout = null;
+                runSolve();
+            }, 30);
+        }
+
+        async function runSolve() {
+            const c0 = sliders.c0.value;
+            const c1 = sliders.c1.value;
+            const c2 = sliders.c2.value;
+            const c3 = sliders.c3.value;
+
+            try {
+                const response = await fetch(`/solve?c0=${c0}&c1=${c1}&c2=${c2}&c3=${c3}`);
+                if (!response.ok) throw new Error("API Solver failed");
+                const data = await response.json();
+                
+                renderPlots(data);
+                renderTable(data.eigenvalues);
+            } catch (err) {
+                console.error("Solver Error:", err);
+            }
+        }
+
+        function renderPlots(data) {
+            plotSvg.innerHTML = '';
+            
+            const rect = plotSvg.getBoundingClientRect();
+            const width = rect.width;
+            const height = rect.height;
+            const padding = { top: 30, right: 30, bottom: 40, left: 50 };
+
+            const xData = data.x;
+            const potData = data.potential;
+            const waveData = data.wavefunctions;
+
+            // Escalar ejes
+            const xMin = Math.min(...xData);
+            const xMax = Math.max(...xData);
+            const yMin = -30;
+            const yMax = 180;
+
+            function scaleX(x) {
+                return padding.left + ((x - xMin) / (xMax - xMin)) * (width - padding.left - padding.right);
+            }
+
+            function scaleY(y) {
+                // Clampear para evitar desbordamiento visual
+                const yVal = Math.max(yMin, Math.min(yMax, y));
+                return height - padding.bottom - ((yVal - yMin) / (yMax - yMin)) * (height - padding.top - padding.bottom);
+            }
+
+            // 1. Dibujar rejilla y ejes
+            const gridG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            gridG.setAttribute('stroke', 'rgba(255,255,255,0.05)');
+            gridG.setAttribute('stroke-dasharray', '4');
+            
+            // Líneas horizontales de rejilla
+            const gridLinesY = [-10, 20, 50, 80, 110, 140];
+            gridLinesY.forEach(y => {
+                const scaledY = scaleY(y);
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', padding.left);
+                line.setAttribute('y1', scaledY);
+                line.setAttribute('x2', width - padding.right);
+                line.setAttribute('y2', scaledY);
+                gridG.appendChild(line);
+
+                // Etiquetas Y
+                const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                text.setAttribute('x', padding.left - 12);
+                text.setAttribute('y', scaledY + 4);
+                text.setAttribute('fill', 'var(--text-muted)');
+                text.setAttribute('font-size', '10px');
+                text.setAttribute('text-anchor', 'end');
+                text.textContent = y;
+                plotSvg.appendChild(text);
+            });
+            plotSvg.appendChild(gridG);
+
+            // 2. Dibujar la curva del Potencial V(x)
+            let dPot = '';
+            for(let i=0; i<xData.length; i++) {
+                const px = scaleX(xData[i]);
+                const py = scaleY(potData[i]);
+                if(i === 0) dPot += `M ${px} ${py}`;
+                else dPot += ` L ${px} ${py}`;
+            }
+
+            const potPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            potPath.setAttribute('d', dPot);
+            potPath.setAttribute('fill', 'none');
+            potPath.setAttribute('stroke', 'var(--neon-blue)');
+            potPath.setAttribute('stroke-width', '3');
+            potPath.setAttribute('filter', 'drop-shadow(0px 0px 8px rgba(0, 242, 254, 0.4))');
+            plotSvg.appendChild(potPath);
+
+            // 3. Dibujar las funciones de onda acopladas
+            // Dibujamos las primeras 3 funciones de onda elevadas al nivel de su autovalor correspondientes
+            const waveColors = ['#ff007f', '#9d4edd', '#00f2fe'];
+            for(let level=0; level<2; level++) {
+                const psi = waveData[level];
+                const eng = data.eigenvalues[level];
+                const pyEng = scaleY(eng);
+
+                let dWave = '';
+                for(let i=0; i<xData.length; i++) {
+                    const px = scaleX(xData[i]);
+                    // Escalar amplitud de onda para que no solape de forma agresiva
+                    const py = scaleY(eng + psi[i] * 12.0);
+                    if(i === 0) dWave += `M ${px} ${py}`;
+                    else dWave += ` L ${px} ${py}`;
+                }
+
+                // Línea de onda
+                const wavePath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                wavePath.setAttribute('d', dWave);
+                wavePath.setAttribute('fill', 'none');
+                wavePath.setAttribute('stroke', waveColors[level]);
+                wavePath.setAttribute('stroke-width', '1.8');
+                wavePath.setAttribute('opacity', '0.85');
+                plotSvg.appendChild(wavePath);
+
+                // Línea de energía base del nivel
+                const baseLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                baseLine.setAttribute('x1', padding.left);
+                baseLine.setAttribute('y1', pyEng);
+                baseLine.setAttribute('x2', width - padding.right);
+                baseLine.setAttribute('y2', pyEng);
+                baseLine.setAttribute('stroke', waveColors[level]);
+                baseLine.setAttribute('stroke-width', '1');
+                baseLine.setAttribute('stroke-dasharray', '2 4');
+                baseLine.setAttribute('opacity', '0.5');
+                plotSvg.appendChild(baseLine);
+            }
+        }
+
+        function renderTable(simEvals) {
+            tableBody.innerHTML = '';
+            for(let i=0; i<riemannZeros.length; i++) {
+                const target = riemannZeros[i];
+                const sim = simEvals[i] || 0;
+                const diff = Math.abs(target - sim);
+                
+                let stateClass = 'dev-bad';
+                let stateText = 'Inestable';
+                if(diff < 0.15) {
+                    stateClass = 'dev-perfect';
+                    stateText = 'Alineado';
+                } else if(diff < 5.0) {
+                    stateClass = 'dev-warn';
+                    stateText = 'Desviado';
+                }
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight: 600;">${(i+1).toString().padStart(2, '0')}</td>
+                    <td style="font-family: 'Space Grotesk', sans-serif;">${target.toFixed(5)}</td>
+                    <td style="font-family: 'Space Grotesk', sans-serif; color: var(--neon-blue);">${sim.toFixed(5)}</td>
+                    <td style="font-family: 'Space Grotesk', sans-serif; font-weight: 600;">${diff.toFixed(5)}</td>
+                    <td><span class="deviation-badge ${stateClass}">${stateText}</span></td>
+                `;
+                tableBody.appendChild(tr);
+            }
+        }
+
+        // Snapping de coeficientes óptimos
+        btnSnap.addEventListener('click', () => {
+            Object.keys(optimalParams).forEach(key => {
+                sliders[key].value = optimalParams[key];
+            });
+            updateSliderValues();
+            runSolve();
+        });
+
+        // Eventos de sliders
+        Object.keys(sliders).forEach(key => {
+            sliders[key].addEventListener('input', () => {
+                updateSliderValues();
+                triggerSolve();
+            });
+        });
+
+        // Inicializar
+        updateSliderValues();
+        runSolve();
+
+        // Escuchar redimensionamiento de ventana
+        window.addEventListener('resize', () => {
+            triggerSolve();
+        });
+    </script>
+</body>
+</html>
